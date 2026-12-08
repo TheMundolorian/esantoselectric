@@ -3,36 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>E. Santos Electric Services | Master Electrician in Manchester, NH</title>
-  <meta name="description" content="Residential and commercial electrical work from E. Santos Electric Services in Manchester, NH. Master Electrician Edgar Santos is licensed in New Hampshire and Massachusetts.">
+  <title>Licensed electrician in Manchester, NH | E. Santos Electric Services</title>
+  <meta name="description" content="Residential and commercial electrical work from a Manchester master electrician serving New Hampshire and Massachusetts. Call 603-851-1880 to discuss your project.">
   <meta name="theme-color" content="#101d2f">
   <link rel="canonical" href="https://esantoselectric.net/">
   <link rel="icon" href="./assets/es-santos-icon.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="./styles.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="E. Santos Electric Services">
-  <meta property="og:title" content="E. Santos Electric Services | Master Electrician in Manchester, NH">
-  <meta property="og:description" content="Residential and commercial electrical work. Licensed in New Hampshire and Massachusetts.">
+  <meta property="og:title" content="Licensed electrician in Manchester, NH | E. Santos Electric Services">
+  <meta property="og:description" content="Residential and commercial electrical work from a Manchester master electrician serving New Hampshire and Massachusetts. Call 603-851-1880 to discuss your project.">
   <meta property="og:url" content="https://esantoselectric.net/">
   <meta property="og:image" content="https://esantoselectric.net/assets/es-santos-logo.webp">
   <meta property="og:image:alt" content="E. Santos Electric Services logo">
-  <script type="application/ld+json">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
       "@type": "Electrician",
+      "@id": "https://esantoselectric.net/#business",
       "name": "E. Santos Electric Services",
       "url": "https://esantoselectric.net/",
-      "logo": "https://esantoselectric.net/assets/es-santos-logo.webp",
       "telephone": "+1-603-851-1880",
       "email": "esantoselectric@gmail.com",
+      "logo": "https://esantoselectric.net/assets/es-santos-logo.webp",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Manchester",
         "addressRegion": "NH",
         "addressCountry": "US"
-      }
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "New Hampshire"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Massachusetts"
+        }
+      ]
     }
-  </script>
+  ]
+}</script>
 </head>
 <body id="top">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
@@ -54,11 +67,6 @@
     <symbol id="icon-checklist" viewBox="0 0 24 24">
       <path d="M15 5h4v16H5V5h4m0-2h6v4H9zm0 11 2 2 4-4"/>
     </symbol>
-    <symbol id="icon-photo" viewBox="0 0 24 24">
-      <rect x="3" y="4" width="18" height="16" rx="1"/>
-      <circle cx="8.5" cy="9" r="1.5"/>
-      <path d="m3 17 4-4 3 3 5-5 6 6"/>
-    </symbol>
     <symbol id="icon-phone" viewBox="0 0 24 24">
       <path d="M5.6 3h3l1.7 4.3-2 2a14 14 0 0 0 6.4 6.4l2-2 4.3 1.7v3c0 1.4-1 2.6-2.4 2.6A17 17 0 0 1 3 5.4C3 4 4.2 3 5.6 3Z"/>
     </symbol>
@@ -66,182 +74,179 @@
       <rect x="3" y="5" width="18" height="14" rx="1"/>
       <path d="m3 7 9 6 9-6"/>
     </symbol>
-  </svg>
-  <a class="skip-link" href="#main">Skip to content</a>
 
+    <symbol id="icon-panel" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h3m2 0h3M8 12h3m2 0h3M8 16h3m2 0h3"/></symbol>
+    <symbol id="icon-light" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15c0-2-3-2.5-3-6a6 6 0 1 1 12 0c0 3.5-3 4-3 6"/></symbol>
+    <symbol id="icon-plug" viewBox="0 0 24 24"><path d="M9 3v5m6-5v5M6 8h12v2a6 6 0 0 1-12 0zm6 8v5"/></symbol>
+    <symbol id="icon-renovate" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 9v12h14V9m-9 12v-7h4v7"/></symbol>
+    <symbol id="icon-wiring" viewBox="0 0 24 24"><path d="M3 5h6v6h6v8h6M3 19h6m6-14h6"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top">
+      <a class="brand" href="./">
         <img src="./assets/es-santos-logo.webp" alt="" width="512" height="220">
         <span>E. Santos Electric Services</span>
       </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#services">Services</a>
-        <a href="#approach">Approach</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="header-phone" href="tel:+16038511880" aria-label="Call 603-851-1880">
-        <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>
-        <span>603-851-1880</span>
-      </a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="./services/">Services</a><a href="./service-areas/">Service areas</a><a href="./about/">About</a><a href="./faq/">FAQ</a><a href="./contact/">Contact</a></nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+16038511880">603-851-1880</a>
+        <a href="./contact/" class="button button-primary">Request a quote</a>
+      </div>
     </div>
   </header>
-
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-layout">
-        <div class="hero-copy">
-          <p class="hero-location">Manchester, New Hampshire</p>
-          <h1 id="hero-title">Electrical work.<br><span>Details matter.</span></h1>
-          <p class="hero-description">Residential and commercial electrical work for new builds, remodels, service upgrades, and troubleshooting.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#contact">Discuss your project</a>
-            <a class="button button-secondary" href="#services">View services</a>
-          </div>
-        </div>
 
-        <figure class="photo-slot photo-slot--hero">
-          <div class="photo-placeholder">
-            <svg class="icon" aria-hidden="true"><use href="#icon-photo"/></svg>
-            <span>Featured installation photo</span>
-          </div>
-          <!-- Hero photo insertion. See README.md for the image tag and sizing. -->
-        </figure>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap home-hero-layout">
+        <div class="hero-copy">
+          <p class="hero-location">Serving New Hampshire and Massachusetts</p>
+          <h1 id="hero-title">Licensed electrician <span>in Manchester, NH</span></h1>
+          <p class="hero-description">Electrical work for homes and businesses, from new wiring and remodels to service upgrades and troubleshooting.</p>
+          <div class="hero-actions"><a class="button button-primary" href="tel:+16038511880">Call 603-851-1880</a><a href="./contact/" class="button button-secondary">Request a quote</a></div>
+        </div>
+        <aside class="hero-directory" aria-labelledby="hero-directory-title">
+          <h2 id="hero-directory-title">What are you working on?</h2>
+          <ul role="list">
+            <li><a href="./services/residential/">A home project</a></li>
+            <li><a href="./services/commercial/">A commercial project</a></li>
+            <li><a href="./service-areas/">Check your service area</a></li>
+          </ul>
+        </aside>
       </div>
     </section>
-
     <div class="credentials">
       <div class="wrap credentials-inner">
-        <p class="credential">
-          <strong>Edgar Santos</strong>
-          <span>Master Electrician</span>
-        </p>
-        <p class="credential">
-          <svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg>
-          <span><strong>Licensed in</strong> New Hampshire &amp; Massachusetts</span>
-        </p>
+        <p class="credential"><strong>Edgar Santos</strong><span>Master electrician</span></p>
+        <p class="credential"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg> <span>Licensed in New Hampshire and Massachusetts</span></p>
+        <p class="credential"><strong>Family-owned</strong><span>Established in 2020</span></p>
       </div>
     </div>
 
-    <section id="services" class="services section" aria-labelledby="services-title">
-      <div class="wrap services-layout">
-        <div class="section-intro">
-          <h2 id="services-title">Electrical<br class="desktop-break"> services</h2>
-          <a class="text-link" href="#contact">Ask about your project</a>
-        </div>
-
-        <div class="service-directory">
-          <div class="service-group">
-            <div class="service-heading">
-              <svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg>
-              <h3>Residential</h3>
-            </div>
-            <ul role="list">
-              <li>Wiring for new homes</li>
-              <li>Basement remodels</li>
-              <li>Electrical service upgrades</li>
-              <li>Home electrical troubleshooting</li>
-            </ul>
-          </div>
-          <div class="service-group">
-            <div class="service-heading">
-              <svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg>
-              <h3>Commercial</h3>
-            </div>
-            <ul role="list">
-              <li>Wiring for new commercial buildings</li>
-              <li>Office remodels</li>
-              <li>Electrical service upgrades</li>
-            </ul>
-          </div>
-        </div>
+    <section class="section " id="services">
+      <div class="wrap">
+        <h2>Electrical services</h2>
+        <div class="directory-grid">
+        <article class="directory-card">
+          <svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg>
+          <h3><a href="./services/new-home-wiring/">New home wiring</a></h3>
+          <p>Electrical wiring for new homes, planned around how you’ll use each room.</p>
+        </article>
+        <article class="directory-card">
+          <svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg>
+          <h3><a href="./services/commercial-construction-wiring/">Commercial construction wiring</a></h3>
+          <p>Electrical wiring for new commercial buildings and the equipment they need to support.</p>
+        </article>
+        <article class="directory-card">
+          <svg class="icon" aria-hidden="true"><use href="#icon-renovate"/></svg>
+          <h3><a href="./services/remodel-wiring/">Electrical work for remodels</a></h3>
+          <p>Electrical work for finished basements and office remodels.</p>
+        </article>
+        <article class="directory-card">
+          <svg class="icon" aria-hidden="true"><use href="#icon-panel"/></svg>
+          <h3><a href="./services/electrical-service-upgrades/">Panel upgrades and replacement</a></h3>
+          <p>Panel replacements and electrical service upgrades for homes and commercial properties.</p>
+        </article>
+        <article class="directory-card">
+          <svg class="icon" aria-hidden="true"><use href="#icon-precision"/></svg>
+          <h3><a href="./services/electrical-troubleshooting/">Home electrical troubleshooting</a></h3>
+          <p>Help finding the cause of electrical problems in your home.</p>
+        </article>
+        <article class="directory-card">
+          <svg class="icon" aria-hidden="true"><use href="#icon-light"/></svg>
+          <h3><a href="./services/lighting-installation/">Lighting installation</a></h3>
+          <p>New lighting for homes and commercial spaces.</p>
+        </article></div><a href="./services/" class="text-link">View all electrical services</a>
       </div>
     </section>
 
-    <section id="approach" class="approach section" aria-labelledby="approach-title">
-      <div class="wrap approach-layout">
-        <div class="approach-copy">
-          <h2 id="approach-title">Care in the details</h2>
-          <ul class="approach-list" role="list">
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="#icon-precision"/></svg>
-              <div>
-                <h3>Precision</h3>
-                <p>We start with how you’ll use the space and what the electrical work needs to support.</p>
-              </div>
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg>
-              <div>
-                <h3>Safety</h3>
-                <p>New wiring, upgrades, and troubleshooting are handled by a master electrician licensed in both states.</p>
-              </div>
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="#icon-checklist"/></svg>
-              <div>
-                <h3>Workmanship</h3>
-                <p>We pay attention to how the installation fits into the space and looks when the work is finished.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <figure class="photo-slot photo-slot--detail">
-          <div class="photo-placeholder">
-            <svg class="icon" aria-hidden="true"><use href="#icon-photo"/></svg>
-            <span>Workmanship detail photo</span>
-          </div>
-          <!-- Detail photo insertion. See README.md for the image tag and sizing. -->
-        </figure>
+    <section class="section tinted" id="approach">
+      <div class="wrap">
+        <h2>Care in the details</h2>
+        <p class="section-summary">Edgar handles residential and commercial work as a master electrician licensed in both states. He can discuss the layout, equipment, and access your project will need before you schedule the work.</p>
       </div>
     </section>
 
-    <section id="about" class="section" aria-labelledby="about-title">
-      <div class="wrap about-layout">
-        <h2 id="about-title">Meet Edgar Santos</h2>
+    <section class="section ">
+      <div class="wrap">
+        <h2>How to get started</h2>
+        <ol class="steps"><li><h3>Describe the work</h3><p>Call or share the property location, the type of work you need, and any project plans you already have.</p></li><li><h3>Discuss the scope</h3><p>Talk through the work with Edgar and ask what information he needs to prepare a quote.</p></li><li><h3>Plan the work</h3><p>Once you’ve agreed on the scope, coordinate the timing and any access the job will require.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="section tinted">
+      <div class="wrap">
+        <h2>Service areas</h2>
+        <div class="directory-grid">
+        <article class="directory-card">
+          <svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg>
+          <h3><a href="./service-areas/manchester-nh/">Manchester, NH</a></h3>
+          <p>Residential and commercial electrical work in the city where E. Santos Electric Services is based.</p>
+        </article>
+        <article class="directory-card">
+          <svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg>
+          <h3><a href="./service-areas/new-hampshire/">New Hampshire</a></h3>
+          <p>Residential and commercial electrical work from a Manchester-based master electrician.</p>
+        </article>
+        <article class="directory-card">
+          <svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg>
+          <h3><a href="./service-areas/massachusetts/">Massachusetts</a></h3>
+          <p>Residential and commercial projects with a master electrician licensed in Massachusetts.</p>
+        </article></div><a href="./service-areas/" class="text-link">View service areas</a>
+      </div>
+    </section>
+
+    <section class="section " id="about">
+      <div class="wrap">
+        <h2>Meet Edgar Santos</h2>
         <div class="about-copy">
-          <p>Master electrician Edgar Santos founded E. Santos Electric Services in 2020 and runs the family-owned business from Manchester, New Hampshire.</p>
-          <p>The company provides residential and commercial electrical and lighting services, including indoor lighting maintenance for homes and retail stores across New Hampshire.</p>
-        </div>
+      <p>Master electrician Edgar Santos founded E. Santos Electric Services in 2020 and runs the family-owned business from Manchester, New Hampshire.</p>
+      <p>He works with homeowners, business owners, and contractors in New Hampshire and Massachusetts. His work includes wiring for new buildings, remodels, and interior lighting maintenance for New Hampshire homes and retail stores.</p>
+    </div><a href="./about/" class="text-link">About E. Santos Electric Services</a>
       </div>
     </section>
 
-    <section id="contact" class="contact section" aria-labelledby="contact-title">
+    <section class="section tinted">
+      <div class="wrap">
+        <h2>Common questions</h2>
+        <div class="faq-list"><details><summary>Do you work on homes and commercial buildings?</summary><p>Yes. Edgar handles residential and commercial electrical work, including wiring for new homes and commercial buildings, remodels, and service upgrades.</p></details><details><summary>Where do you work?</summary><p>E. Santos Electric Services is based in Manchester and serves New Hampshire and Massachusetts. Share your town when you get in touch to confirm availability.</p></details><details><summary>Do you maintain interior lighting in retail stores?</summary><p>Yes. Interior lighting maintenance is available for New Hampshire homes and retail stores.</p></details></div><a href="./faq/" class="text-link">View all frequently asked questions</a>
+      </div>
+    </section>
+
+    <section id="contact" class="contact section" aria-labelledby="quote-title">
       <div class="wrap contact-layout">
         <div>
-          <h2 id="contact-title">Tell us about<br class="desktop-break"> your project.</h2>
-          <p>Call or email Edgar Santos with the project location and a brief description of the work you need.</p>
+          <h2 id="quote-title">Tell us about your project</h2>
+          <p>Share the property location and the work you need with Edgar Santos.</p>
         </div>
-        <address class="contact-details">
-          <a href="tel:+16038511880">
-            <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>
-            <span>
-              <span class="contact-label">Phone</span>
-              603-851-1880
-            </span>
-          </a>
-          <a href="mailto:esantoselectric@gmail.com">
-            <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
-            <span>
-              <span class="contact-label">Email</span>
-              esantoselectric@gmail.com
-            </span>
-          </a>
-        </address>
+        <div class="hero-actions"><a class="button button-primary" href="tel:+16038511880">Call 603-851-1880</a><a href="./contact/" class="button button-secondary">Request a quote</a></div>
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div>
         <p class="footer-name">E. Santos Electric Services</p>
         <p>Manchester, NH</p>
+        <a class="text-link" href="tel:+16038511880">603-851-1880</a>
       </div>
-      <a class="text-link" href="#top">Back to top</a>
+      <div class="footer-links">
+        <a href="./services/">All services</a><a href="./services/residential/">Residential electrical</a><a href="./services/commercial/">Commercial electrical</a>
+      </div>
+      <div class="footer-links">
+        <a href="./service-areas/">All service areas</a><a href="./service-areas/manchester-nh/">Manchester, NH</a><a href="./service-areas/new-hampshire/">New Hampshire</a><a href="./service-areas/massachusetts/">Massachusetts</a>
+      </div>
+      <div class="footer-links">
+        <a href="./resources/">Resources</a>
+        <a href="./privacy/">Privacy</a>
+        <a href="./accessibility/">Accessibility</a>
+      </div>
     </div>
   </footer>
+  <div class="mobile-contact" aria-label="Contact options">
+    <a class="button button-secondary" href="tel:+16038511880">Call 603-851-1880</a>
+    <a href="./contact/" class="button button-primary">Request a quote</a>
+  </div>
 </body>
 </html>
