@@ -163,8 +163,7 @@ def layout(route, title, description, body, parents=(), entity=None):
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="{prefix}">
-        <img src="{prefix}assets/es-santos-logo.webp" alt="" width="512" height="220">
-        <span>{COMPANY}</span>
+        <img src="{prefix}assets/es-santos-logo.webp" alt="{COMPANY} home" width="512" height="220">
       </a>
       <nav class="site-nav" aria-label="Main navigation">{nav_items}</nav>
       <div class="header-actions">

@@ -149,18 +149,17 @@ h3 {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
   min-height: 2.75rem;
-  font-size: 1.075rem;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  text-decoration: none;
 }
 
 .brand img {
   width: 4.125rem;
   height: auto;
   flex: none;
+}
+
+.brand:hover img {
+  opacity: 0.8;
 }
 
 .site-nav, .header-actions {
@@ -185,7 +184,6 @@ h3 {
   white-space: nowrap;
 }
 
-.brand:hover,
 .site-nav a:hover,
 .site-nav a[aria-current="page"],
 .text-link:hover,
