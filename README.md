@@ -29,6 +29,6 @@ Set `width` and `height` to your file’s actual dimensions, use its actual file
 
 ## Site assets
 
-- `assets/es-santos-mark.webp` and `assets/favicon.png` come from the supplied company artwork.
+- `assets/es-santos-logo.webp` and `assets/es-santos-icon.png` come from the supplied transparent company logo.
 - Barlow Condensed and Manrope are served from `assets/fonts/` with their SIL Open Font Licenses.
 - The service list, credentials, and contact details come from the supplied cards and brief. The phone and email links open the visitor’s calling or mail app.
