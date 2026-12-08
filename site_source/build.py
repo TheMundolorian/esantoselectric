@@ -1,20 +1,20 @@
 import json
 from html import escape
 from pathlib import Path
+from urllib.parse import quote, urlencode
 
-from content import AREAS, CATEGORIES, COMPANY, DOMAIN, EMAIL, FAQ, LOCATION, PHONE, PHONE_LINK, SERVICES, STEPS
+from content import COMPANY, DOMAIN, EMAIL, FAQ, LOCATION, PHONE, PHONE_LINK, PRIORITY_SERVICES, REDIRECTS, REGIONS, SERVICE_GROUPS
 
 ROOT = Path(__file__).resolve().parent.parent
 ICONS = Path(__file__).with_name("icons.svg").read_text(encoding="utf-8")
 NAV = (
     ("services/", "Services"), ("service-areas/", "Service areas"),
-    ("about/", "About"), ("faq/", "FAQ"), ("contact/", "Contact"),
+    ("about/", "About"), ("contact/", "Contact"),
 )
 BUSINESS = {
     "@type": "Electrician", "@id": DOMAIN + "#business", "name": COMPANY, "url": DOMAIN,
     "telephone": "+1-603-851-1880", "email": EMAIL, "logo": DOMAIN + "assets/es-santos-logo.webp",
-    "address": {"@type": "PostalAddress", "addressLocality": "Manchester", "addressRegion": "NH", "addressCountry": "US"},
-    "areaServed": [{"@type": "AdministrativeArea", "name": name} for name in ("New Hampshire", "Massachusetts")],
+    "areaServed": [{"@type": "AdministrativeArea", "name": name} for name in REGIONS],
 }
 
 
@@ -30,12 +30,9 @@ def call(label, classes=""):
     return f'<a class="{classes}" href="{PHONE_LINK}">{escape(label)}</a>'
 
 
-def contact_button(prefix, classes="button button-primary"):
-    return link(prefix, "contact/", "Request a quote", f' class="{classes}"')
-
-
 def button_row(prefix):
-    return f'<div class="hero-actions">{call("Call " + PHONE, "button button-primary")}{contact_button(prefix, "button button-secondary")}</div>'
+    callback = link(prefix, "contact/#callback", "Request a callback", ' class="button button-secondary"')
+    return f'<div class="hero-actions">{call("Call " + PHONE, "button button-primary")}{callback}</div>'
 
 
 def breadcrumbs(prefix, parents, title):
@@ -56,21 +53,12 @@ def inner_hero(prefix, title, intro, parents=(), actions=True):
     </section>"""
 
 
-def card(prefix, path, name, summary, symbol):
-    return f"""
-        <article class="directory-card">
-          {icon(symbol)}
-          <h3>{link(prefix, path, name)}</h3>
-          <p>{escape(summary)}</p>
-        </article>"""
-
-
-def service_cards(prefix, services):
-    return "".join(card(prefix, f"services/{item['slug']}/", item["name"], item["summary"], item["icon"]) for item in services)
-
-
-def area_cards(prefix):
-    return "".join(card(prefix, f"service-areas/{item['slug']}/", item["name"], item["summary"], "building") for item in AREAS)
+def service_links(prefix, services):
+    rows = []
+    for item in services:
+        name = link(prefix, f"services/{item['slug']}/", item["name"])
+        rows.append(f'<li>{name}<p>{escape(item["summary"])}</p></li>')
+    return f'<ul class="service-links" role="list">{"".join(rows)}</ul>'
 
 
 def section(title, content, css_class="", section_id=""):
@@ -84,10 +72,6 @@ def section(title, content, css_class="", section_id=""):
     </section>"""
 
 
-def grid(items):
-    return f'<div class="directory-grid">{items}</div>'
-
-
 def faq_list(questions):
     return '<div class="faq-list">' + "".join(
         f'<details><summary>{escape(question)}</summary><p>{escape(answer)}</p></details>'
@@ -95,12 +79,12 @@ def faq_list(questions):
     ) + '</div>'
 
 
-def quote_band(prefix):
+def contact_band(prefix):
     return f"""
-    <section id="contact" class="contact section" aria-labelledby="quote-title">
+    <section id="contact" class="contact section" aria-labelledby="contact-band-title">
       <div class="wrap contact-layout">
         <div>
-          <h2 id="quote-title">Tell us about your project</h2>
+          <h2 id="contact-band-title">Tell us about your project</h2>
           <p>Share the property location and the work you need with Edgar Santos.</p>
         </div>
         {button_row(prefix)}
@@ -123,8 +107,10 @@ def layout(route, title, description, body, parents=(), entity=None):
         link(prefix, path, label, ' aria-current="page"' if path == route else "")
         for path, label in NAV
     )
-    footer_services = "".join(link(prefix, f"services/{key}/", value["name"]) for key, value in CATEGORIES.items())
-    footer_areas = "".join(link(prefix, f"service-areas/{area['slug']}/", area["name"]) for area in AREAS)
+    footer_services = "".join(
+        link(prefix, f"services/#{key}", value[0]) for key, value in SERVICE_GROUPS.items()
+    )
+    callback_script = f'<script defer src="{prefix}assets/callback.js"></script>' if route == "contact/" else ""
     schema = [BUSINESS]
     if route:
         schema.append({
@@ -156,6 +142,7 @@ def layout(route, title, description, body, parents=(), entity=None):
   <meta property="og:image" content="{DOMAIN}assets/es-santos-logo.webp">
   <meta property="og:image:alt" content="{COMPANY} logo">
   <script type="application/ld+json">{json_ld}</script>
+  {callback_script}
 </head>
 <body id="top">
 {ICONS}
@@ -166,10 +153,7 @@ def layout(route, title, description, body, parents=(), entity=None):
         <img src="{prefix}assets/es-santos-logo.webp" alt="{COMPANY} home" width="512" height="220">
       </a>
       <nav class="site-nav" aria-label="Main navigation">{nav_items}</nav>
-      <div class="header-actions">
-        {call(PHONE, "header-phone")}
-        {contact_button(prefix)}
-      </div>
+      {call("Call " + PHONE, "header-phone button button-primary")}
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -186,7 +170,9 @@ def layout(route, title, description, body, parents=(), entity=None):
         {link(prefix, "services/", "All services")}{footer_services}
       </div>
       <div class="footer-links">
-        {link(prefix, "service-areas/", "All service areas")}{footer_areas}
+        {link(prefix, "service-areas/", "Service areas")}
+        {link(prefix, "faq/", "Booking questions")}
+        {link(prefix, "contact/#callback", "Request a callback")}
       </div>
       <div class="footer-links">
         {link(prefix, "resources/", "Resources")}
@@ -195,9 +181,8 @@ def layout(route, title, description, body, parents=(), entity=None):
       </div>
     </div>
   </footer>
-  <div class="mobile-contact" aria-label="Contact options">
-    {call("Call " + PHONE, "button button-secondary")}
-    {contact_button(prefix)}
+  <div class="mobile-contact">
+    {call("Call " + PHONE, "button button-primary")}
   </div>
 </body>
 </html>
@@ -206,61 +191,51 @@ def layout(route, title, description, body, parents=(), entity=None):
 
 def home():
     prefix = "./"
-    featured = {"new-home-wiring", "commercial-construction-wiring", "remodel-wiring",
-                "electrical-service-upgrades", "electrical-troubleshooting", "lighting-installation"}
-    services = service_cards(prefix, [item for item in SERVICES if item["slug"] in featured])
-    steps = "".join(f"<li><h3>{escape(label)}</h3><p>{escape(text)}</p></li>" for label, text in STEPS)
     return f"""
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap home-hero-layout">
         <div class="hero-copy">
           <p class="hero-location">Serving New Hampshire and Massachusetts</p>
-          <h1 id="hero-title">Licensed electrician <span>in Manchester, NH</span></h1>
-          <p class="hero-description">Electrical work for homes and businesses, from new wiring and remodels to service upgrades and troubleshooting.</p>
+          <h1 id="hero-title">Electrician <span>in Manchester, NH</span></h1>
+          <p class="hero-description">E. Santos Electric Services handles electrical repairs, panel upgrades, and installations for homes and businesses.</p>
           {button_row(prefix)}
         </div>
-        <aside class="hero-directory" aria-labelledby="hero-directory-title">
-          <h2 id="hero-directory-title">What are you working on?</h2>
+        <aside id="about" class="hero-credentials" aria-labelledby="hero-credentials-title">
+          {icon("shield")}
+          <h2 id="hero-credentials-title">Edgar Santos</h2>
           <ul role="list">
-            <li>{link(prefix, "services/residential/", "A home project")}</li>
-            <li>{link(prefix, "services/commercial/", "A commercial project")}</li>
-            <li>{link(prefix, "service-areas/", "Check your service area")}</li>
+            <li>Master electrician licensed in NH and MA</li>
+            <li>Family-owned since 2020</li>
           </ul>
+          {link(prefix, "about/", "About Edgar Santos", ' class="text-link"')}
         </aside>
       </div>
     </section>
-    <div class="credentials">
-      <div class="wrap credentials-inner">
-        <p class="credential"><strong>Edgar Santos</strong><span>Master electrician</span></p>
-        <p class="credential">{icon("shield")} <span>Licensed in New Hampshire and Massachusetts</span></p>
-        <p class="credential"><strong>Family-owned</strong><span>Established in 2020</span></p>
-      </div>
-    </div>
-    {section("Electrical services", grid(services) + link(prefix, "services/", "View all electrical services", ' class="text-link"'), section_id="services")}
-    {section("Care in the details", '<p class="section-summary">Edgar handles residential and commercial work as a master electrician licensed in both states. He can discuss the layout, equipment, and access your project will need before you schedule the work.</p>', "tinted", "approach")}
-    {section("How to get started", f'<ol class="steps">{steps}</ol>')}
-    {section("Service areas", grid(area_cards(prefix)) + link(prefix, "service-areas/", "View service areas", ' class="text-link"'), "tinted")}
-    {section("Meet Edgar Santos", company_bio() + link(prefix, "about/", "About E. Santos Electric Services", ' class="text-link"'), section_id="about")}
-    {section("Common questions", faq_list(FAQ[:3]) + link(prefix, "faq/", "View all frequently asked questions", ' class="text-link"'), "tinted")}
-    {quote_band(prefix)}"""
+    {section("Electrical services", service_links(prefix, PRIORITY_SERVICES) + link(prefix, "services/", "See the full service list", ' class="text-link"'), section_id="services")}
+    {section("What happens when you call", '<p class="section-summary">Tell Edgar your town or ZIP code and what you need done. He can discuss the scope and availability, and explain what he needs to prepare a free estimate. If you’re calling about a fault, describe when it started and what’s affected.</p>', "tinted", "approach")}
+    {section("Service area", '<p class="section-summary">Based in Manchester, NH. Serving homes and businesses in New Hampshire and Massachusetts. Call with your town or ZIP code to check availability.</p>' + link(prefix, "service-areas/", "Check your service area", ' class="text-link"'))}
+    {section("Booking questions", faq_list(FAQ[:3]) + link(prefix, "faq/", "View all booking questions", ' class="text-link"'), "tinted")}
+    {contact_band(prefix)}"""
 
 
 def services_hub(prefix):
-    categories = "".join(
-        card(prefix, f"services/{slug}/", item["name"], item["summary"], item["icon"])
-        for slug, item in CATEGORIES.items()
-    )
+    groups = []
+    for key, (title, items) in SERVICE_GROUPS.items():
+        entries = "".join(f"<li>{escape(item)}</li>" for item in items)
+        groups.append(f"""
+        <section class="service-group" id="{key}" aria-labelledby="{key}-title">
+          <h2 id="{key}-title">{escape(title)}</h2>
+          <ul role="list">{entries}</ul>
+        </section>""")
     return (
-        inner_hero(prefix, "Electrical services", "Residential and commercial electrical work in New Hampshire and Massachusetts.")
-        + section("Explore by property type", grid(categories))
-        + section("Find a service", grid(service_cards(prefix, SERVICES)), "tinted")
-        + quote_band(prefix)
+        inner_hero(prefix, "Electrical services", "Residential and commercial electrical work in New Hampshire and Massachusetts.", actions=False)
+        + f'<div class="wrap section service-overview">{"".join(groups)}</div>'
+        + contact_band(prefix)
     )
 
 
 def service_detail(prefix, item, parents):
     title = item["name"]
-    related = [service for service in SERVICES if service != item and set(service["groups"]) & set(item["groups"])][:3]
     facts = f"""<div class="detail-columns">
       <div><h3>What to share</h3><p>{escape(item["scope"])}</p></div>
       <div><h3>What affects the quote</h3><p>{escape(item["cost"])}</p></div>
@@ -269,42 +244,52 @@ def service_detail(prefix, item, parents):
         inner_hero(prefix, f"{title} in Manchester, NH", item["intro"], parents)
         + section("Discuss your project", facts)
         + section("Common question", faq_list([(item["question"], item["answer"])]), "tinted")
-        + section("Related electrical services", grid(service_cards(prefix, related)))
-        + quote_band(prefix)
+        + section("Other electrical services", '<p class="section-summary">See the full list of residential and commercial work.</p>' + link(prefix, "services/", "View all electrical services", ' class="text-link"'))
+        + contact_band(prefix)
     )
 
 
-def area_detail(prefix, item, parents):
-    featured = SERVICES[:3] if item["slug"] == "massachusetts" else (SERVICES[0], SERVICES[3], SERVICES[5])
-    other_areas = "".join(
-        card(prefix, f"service-areas/{area['slug']}/", area["name"], area["summary"], "building")
-        for area in AREAS if area != item
-    )
+def area_overview(prefix):
     return (
-        inner_hero(prefix, f"Electrician in {item['name']}", item["intro"], parents)
-        + section("Electrical services", grid(service_cards(prefix, featured)))
-        + section("More service areas", grid(other_areas), "tinted")
-        + quote_band(prefix)
+        inner_hero(prefix, "Service areas", "Based in Manchester, New Hampshire. Serving homes and businesses in New Hampshire and Massachusetts.")
+        + section("Check availability at your location", '<p class="section-summary">Tell Edgar your town or ZIP code and the work you need. He can confirm availability at your address before you book.</p>' + link(prefix, "services/", "See the services we offer", ' class="text-link"'))
+        + contact_band(prefix)
     )
 
 
 def contact_page(prefix):
     phone = call(PHONE, "text-link")
-    return inner_hero(prefix, "Contact and request a quote", f"Contact Edgar Santos about electrical work in New Hampshire or Massachusetts.", actions=False) + f"""
+    query = urlencode({
+        "subject": "Electrical callback request",
+        "body": "Name:\r\nCallback number:\r\nTown or ZIP code:\r\nJob description:",
+    }, quote_via=quote)
+    draft = escape(f"mailto:{EMAIL}?{query}")
+    return inner_hero(prefix, "Contact Edgar Santos", "Call about electrical work in New Hampshire or Massachusetts, or email a request for a callback.", actions=False) + f"""
     <section class="section" aria-labelledby="contact-title">
       <div class="wrap detail-columns">
         <div>
-          <h2 id="contact-title">Talk to Edgar</h2>
+          <h2 id="contact-title">Call Edgar</h2>
           <address class="quote-details">
             <p>{icon("phone")}{phone}</p>
             <p>{icon("mail")}<a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a></p>
             <p>Based in {LOCATION}</p>
           </address>
+          <p>Share your town or ZIP code and what you need done. Edgar can discuss availability and what he needs to prepare a free estimate.</p>
         </div>
-        <div>
-          <h2>Request a quote</h2>
-          <p>To request a free estimate, share your town, the type of property, and a short description of the work. Include plans, equipment information, or timing if you have them.</p>
-          <a class="button button-primary" href="mailto:{EMAIL}?subject=Electrical%20quote%20request">Email for a quote</a>
+        <div id="callback">
+          <h2>Request a callback</h2>
+          <p id="callback-instructions">Open a draft in your email app, then review and send it to request a callback.</p>
+          <form class="callback-form" aria-describedby="callback-instructions" hidden>
+            <div class="callback-fields">
+              <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+              <label>Callback number <input type="tel" name="phone" autocomplete="tel" maxlength="40" required></label>
+              <label>Town or ZIP code <input name="location" maxlength="100" required></label>
+              <label>Job description <textarea name="job" rows="4" maxlength="800" required></textarea></label>
+            </div>
+            <button type="submit" class="button button-secondary">Open email draft</button>
+            <p class="callback-status" role="status"></p>
+          </form>
+          <a class="text-link callback-email" href="{draft}">Open a blank callback email</a>
         </div>
       </div>
     </section>"""
@@ -325,7 +310,7 @@ def resources(prefix):
           </div>
         </div>""")
         + section("Common questions", faq_list(FAQ), "tinted")
-        + quote_band(prefix)
+        + contact_band(prefix)
     )
 
 
@@ -338,42 +323,54 @@ def write_page(route, title, description, body, parents=(), entity=None):
     return route
 
 
+def write_redirect(route, destination):
+    relative = "../" * route.count("/") + destination
+    canonical = DOMAIN + destination.split("#", 1)[0]
+    target = ROOT / route / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url={relative}">
+  <link rel="canonical" href="{canonical}">
+  <title>Page moved | {COMPANY}</title>
+</head>
+<body>
+  <main><p>This page has moved. <a href="{relative}">Open the updated page</a>.</p></main>
+</body>
+</html>
+""", encoding="utf-8", newline="\n")
+
+
 def build():
     routes = [
         write_page("", "Licensed electrician in Manchester, NH", "Residential and commercial electrical work from a Manchester master electrician serving New Hampshire and Massachusetts. Call 603-851-1880 to discuss your project.", home()),
         write_page("services/", "Electrical services", "Browse residential and commercial electrical services in New Hampshire and Massachusetts.", services_hub("../")),
-        write_page("service-areas/", "Electrical service areas", "E. Santos Electric Services is based in Manchester, NH and serves New Hampshire and Massachusetts.", inner_hero("../", "Service areas", "Based in Manchester, New Hampshire. Serving homes and businesses in New Hampshire and Massachusetts.") + section("Where we work", grid(area_cards("../"))) + quote_band("../")),
-        write_page("about/", "About Edgar Santos", "Meet Edgar Santos, founder of E. Santos Electric Services and a master electrician licensed in New Hampshire and Massachusetts.", inner_hero("../", "Meet Edgar Santos", "Master electrician and founder of E. Santos Electric Services.") + section("A family-owned electrical business", company_bio()) + quote_band("../")),
-        write_page("faq/", "Electrical services FAQ", "Answers to common questions about service areas, electrical work, lighting maintenance, and asking for a quote.", inner_hero("../", "Frequently asked questions", "Find answers about the work, service area, and how to discuss a quote.", actions=False) + section("Electrical services and quotes", faq_list(FAQ)) + quote_band("../")),
-        write_page("contact/", "Contact and request a quote", "Call or email Edgar Santos to discuss an electrical project in New Hampshire or Massachusetts.", contact_page("../")),
+        write_page("service-areas/", "Electrical service areas", "E. Santos Electric Services is based in Manchester, NH and serves New Hampshire and Massachusetts.", area_overview("../")),
+        write_page("about/", "About Edgar Santos", "Meet Edgar Santos, founder of E. Santos Electric Services and a master electrician licensed in New Hampshire and Massachusetts.", inner_hero("../", "Meet Edgar Santos", "Master electrician and founder of E. Santos Electric Services.") + section("A family-owned electrical business", company_bio()) + contact_band("../")),
+        write_page("faq/", "Booking questions", "Answers to common questions about estimates, scheduling, service areas, and electrical work.", inner_hero("../", "Booking questions", "Find answers about estimates, availability, and what to share before you book.", actions=False) + section("Before you book", faq_list(FAQ)) + contact_band("../")),
+        write_page("contact/", "Contact and request a callback", "Call Edgar Santos or email a callback request for electrical work in New Hampshire or Massachusetts.", contact_page("../")),
         write_page("resources/", "Electrical project resources", "What to share when requesting an electrical quote and how to prepare for a remodel.", resources("../")),
-        write_page("privacy/", "Privacy", "How to contact E. Santos Electric Services about privacy and project inquiries.", inner_hero("../", "Privacy", "Contact the business with any questions about information you share about your project.", actions=False) + section("Project inquiries", f'<p>If you call or email us, we use the information you share to respond and discuss your request. For privacy questions, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')),
+        write_page("privacy/", "Privacy", "How to contact E. Santos Electric Services about privacy and project inquiries.", inner_hero("../", "Privacy", "Contact the business with any questions about information you share about your project.", actions=False) + section("Project inquiries", f'<p>The callback form prepares a draft in your email app. If you email or call us, we use the information you share to respond and discuss your request. For privacy questions, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')),
         write_page("accessibility/", "Accessibility", "Contact E. Santos Electric Services for assistance using this website.", inner_hero("../", "Accessibility", "If you have trouble reading a page or using a link, contact us so we can help.", actions=False) + section("Get help with the site", f'<p>Call <a href="{PHONE_LINK}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>. Tell us which page you were using and what would make it easier to access.</p>')),
     ]
     service_parents = (("services/", "Electrical services"),)
-    area_parents = (("service-areas/", "Service areas"),)
-    for category, item in CATEGORIES.items():
-        matches = [service for service in SERVICES if category in service["groups"]]
-        body = inner_hero("../../", item["name"], item["intro"], service_parents)
-        body += section("Services for your property", grid(service_cards("../../", matches))) + quote_band("../../")
-        routes.append(write_page(f"services/{category}/", item["name"], item["summary"], body, service_parents))
-    for item in SERVICES:
+    for item in PRIORITY_SERVICES:
         route = f"services/{item['slug']}/"
-        coverage = ([{"@type": "AdministrativeArea", "name": item["area"]}]
-                    if "area" in item else BUSINESS["areaServed"])
         entity = {
             "@type": "Service", "name": item["name"], "description": item["summary"], "url": DOMAIN + route,
-            "provider": {"@id": DOMAIN + "#business"}, "areaServed": coverage,
+            "provider": {"@id": DOMAIN + "#business"}, "areaServed": BUSINESS["areaServed"],
         }
-        routes.append(write_page(route, item["name"], item["summary"], service_detail("../../", item, service_parents), service_parents, entity))
-    for item in AREAS:
-        route = f"service-areas/{item['slug']}/"
-        name = f"Electrician in {item['name']}"
-        routes.append(write_page(route, name, item["summary"], area_detail("../../", item, area_parents), area_parents))
+        title = f"{item['name']} in {LOCATION}"
+        routes.append(write_page(route, title, item["summary"], service_detail("../../", item, service_parents), service_parents, entity))
+    for old, destination in REDIRECTS.items():
+        write_redirect(old, destination)
     entries = "\n".join(f"  <url><loc>{DOMAIN}{route}</loc></url>" for route in routes)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}\n</urlset>\n', encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}sitemap.xml\n", encoding="utf-8")
-    print(f"Built {len(routes)} pages.")
+    print(f"Built {len(routes)} pages and {len(REDIRECTS)} redirects.")
 
 
 if __name__ == "__main__":
