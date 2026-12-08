@@ -1,6 +1,6 @@
-# E. Santos Electric
+# E. Santos Electric Services
 
-A static website for E. Santos Electric in Manchester, New Hampshire. Open `index.html` in a browser to preview it. The site uses HTML, CSS, and local image files and requires no build step.
+A static website for E. Santos Electric Services in Manchester, New Hampshire. Open `index.html` in a browser to preview it. The site uses HTML, CSS, and local image files and requires no build step.
 
 ## Add your project photos
 
