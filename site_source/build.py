@@ -53,14 +53,6 @@ def inner_hero(prefix, title, intro, parents=(), actions=True):
     </section>"""
 
 
-def service_links(prefix, services):
-    rows = []
-    for item in services:
-        name = link(prefix, f"services/{item['slug']}/", item["name"])
-        rows.append(f'<li>{name}<p>{escape(item["summary"])}</p></li>')
-    return f'<ul class="service-links" role="list">{"".join(rows)}</ul>'
-
-
 def section(title, content, css_class="", section_id=""):
     identifier = f' id="{section_id}"' if section_id else ""
     return f"""
@@ -72,10 +64,10 @@ def section(title, content, css_class="", section_id=""):
     </section>"""
 
 
-def faq_list(questions):
+def disclosure_list(entries):
     return '<div class="faq-list">' + "".join(
-        f'<details><summary>{escape(question)}</summary><p>{escape(answer)}</p></details>'
-        for question, answer in questions
+        f'<details><summary>{escape(label)}</summary><p>{escape(description)}</p></details>'
+        for label, description in entries
     ) + '</div>'
 
 
@@ -191,6 +183,9 @@ def layout(route, title, description, body, parents=(), entity=None):
 
 def home():
     prefix = "./"
+    service_descriptions = (
+        (item["name"], f'{item["summary"]} {item["scope"]}') for item in PRIORITY_SERVICES
+    )
     return f"""
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap home-hero-layout">
@@ -211,10 +206,10 @@ def home():
         </aside>
       </div>
     </section>
-    {section("Electrical services", service_links(prefix, PRIORITY_SERVICES) + link(prefix, "services/", "See the full service list", ' class="text-link"'), section_id="services")}
+    {section("Electrical services", disclosure_list(service_descriptions) + link(prefix, "services/", "See the full service list", ' class="text-link"'), section_id="services")}
     {section("What happens when you call", '<p class="section-summary">Tell Edgar your town or ZIP code and what you need done. He can discuss the scope and availability, and explain what he needs to prepare a free estimate. If you’re calling about a fault, describe when it started and what’s affected.</p>', "tinted", "approach")}
     {section("Service area", '<p class="section-summary">Based in Manchester, NH. Serving homes and businesses in New Hampshire and Massachusetts. Call with your town or ZIP code to check availability.</p>' + link(prefix, "service-areas/", "Check your service area", ' class="text-link"'))}
-    {section("Booking questions", faq_list(FAQ[:3]) + link(prefix, "faq/", "View all booking questions", ' class="text-link"'), "tinted")}
+    {section("Booking questions", disclosure_list(FAQ[:3]) + link(prefix, "faq/", "View all booking questions", ' class="text-link"'), "tinted")}
     {contact_band(prefix)}"""
 
 
@@ -243,7 +238,7 @@ def service_detail(prefix, item, parents):
     return (
         inner_hero(prefix, f"{title} in Manchester, NH", item["intro"], parents)
         + section("Discuss your project", facts)
-        + section("Common question", faq_list([(item["question"], item["answer"])]), "tinted")
+        + section("Common question", disclosure_list([(item["question"], item["answer"])]), "tinted")
         + section("Other electrical services", '<p class="section-summary">See the full list of residential and commercial work.</p>' + link(prefix, "services/", "View all electrical services", ' class="text-link"'))
         + contact_band(prefix)
     )
@@ -309,7 +304,7 @@ def resources(prefix):
             <p>Share the existing and proposed layouts. Mark where you expect to use lighting, outlets, or equipment. Let Edgar know if walls or ceilings will be open and when other work is scheduled.</p>
           </div>
         </div>""")
-        + section("Common questions", faq_list(FAQ), "tinted")
+        + section("Common questions", disclosure_list(FAQ), "tinted")
         + contact_band(prefix)
     )
 
@@ -350,7 +345,7 @@ def build():
         write_page("services/", "Electrical services", "Browse residential and commercial electrical services in New Hampshire and Massachusetts.", services_hub("../")),
         write_page("service-areas/", "Electrical service areas", "E. Santos Electric Services is based in Manchester, NH and serves New Hampshire and Massachusetts.", area_overview("../")),
         write_page("about/", "About Edgar Santos", "Meet Edgar Santos, founder of E. Santos Electric Services and a master electrician licensed in New Hampshire and Massachusetts.", inner_hero("../", "Meet Edgar Santos", "Master electrician and founder of E. Santos Electric Services.") + section("A family-owned electrical business", company_bio()) + contact_band("../")),
-        write_page("faq/", "Booking questions", "Answers to common questions about estimates, scheduling, service areas, and electrical work.", inner_hero("../", "Booking questions", "Find answers about estimates, availability, and what to share before you book.", actions=False) + section("Before you book", faq_list(FAQ)) + contact_band("../")),
+        write_page("faq/", "Booking questions", "Answers to common questions about estimates, scheduling, service areas, and electrical work.", inner_hero("../", "Booking questions", "Find answers about estimates, availability, and what to share before you book.", actions=False) + section("Before you book", disclosure_list(FAQ)) + contact_band("../")),
         write_page("contact/", "Contact and request a callback", "Call Edgar Santos or email a callback request for electrical work in New Hampshire or Massachusetts.", contact_page("../")),
         write_page("resources/", "Electrical project resources", "What to share when requesting an electrical quote and how to prepare for a remodel.", resources("../")),
         write_page("privacy/", "Privacy", "How to contact E. Santos Electric Services about privacy and project inquiries.", inner_hero("../", "Privacy", "Contact the business with any questions about information you share about your project.", actions=False) + section("Project inquiries", f'<p>The callback form prepares a draft in your email app. If you email or call us, we use the information you share to respond and discuss your request. For privacy questions, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')),

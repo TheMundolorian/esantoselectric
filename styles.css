@@ -392,8 +392,7 @@ h3 {
   font-size: clamp(1.95rem, 3.4vw, 2.75rem);
 }
 
-.service-group ul,
-.service-links {
+.service-group ul {
   margin-top: 1rem;
   padding: 0;
   list-style: none;
@@ -404,34 +403,6 @@ h3 {
   padding-block: 0.55rem;
 }
 
-.service-links {
-  max-width: 58rem;
-  border-top: 1px solid var(--line);
-}
-
-.service-links li {
-  display: grid;
-  grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.65fr);
-  align-items: center;
-  column-gap: 1.5rem;
-  padding-block: 0.2rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.service-links a {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--blue-hover);
-  font-weight: 800;
-}
-
-.service-links a:hover {
-  color: var(--blue);
-}
-
-.service-links p,
 .section-summary,
 .about-copy,
 .detail-columns p {
@@ -683,13 +654,8 @@ h3 {
     gap: 0 0.75rem;
   }
 
-  .callback-fields,
-  .service-links li {
+  .callback-fields {
     grid-template-columns: 1fr;
-  }
-
-  .service-links li {
-    padding-bottom: 0.65rem;
   }
 
   .mobile-contact .button {
