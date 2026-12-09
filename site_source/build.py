@@ -195,18 +195,36 @@ def home():
           <p class="hero-description">E. Santos Electric Services handles electrical repairs, panel upgrades, and installations for homes and businesses.</p>
           {button_row(prefix)}
         </div>
-        <aside id="about" class="hero-credentials" aria-labelledby="hero-credentials-title">
-          {icon("shield")}
-          <h2 id="hero-credentials-title">Edgar Santos</h2>
-          <ul role="list">
-            <li>Master electrician licensed in NH and MA</li>
-            <li>Family-owned since 2020</li>
-          </ul>
-          {link(prefix, "about/", "About Edgar Santos", ' class="text-link"')}
-        </aside>
+        <img class="hero-photo" src="{prefix}assets/electrical-testing.webp"
+             alt="Gloved hands using a clamp meter on electrical equipment"
+             width="488" height="422" fetchpriority="high">
       </div>
     </section>
-    {section("Electrical services", disclosure_list(service_descriptions) + link(prefix, "services/", "See the full service list", ' class="text-link"'), section_id="services")}
+    <aside id="about" class="credentials-band" aria-labelledby="hero-credentials-title">
+      <div class="wrap hero-credentials">
+        <div class="credentials-owner">
+          {icon("shield")}
+          <div>
+            <h2 id="hero-credentials-title">Edgar Santos</h2>
+            <p>Master electrician licensed in NH and MA</p>
+          </div>
+        </div>
+        <p>Family-owned since 2020</p>
+        {link(prefix, "about/", "About Edgar Santos", ' class="text-link"')}
+      </div>
+    </aside>
+    <section class="section" id="services" aria-labelledby="home-services-title">
+      <div class="wrap photo-split">
+        <div>
+          <h2 id="home-services-title">Electrical services</h2>
+          {disclosure_list(service_descriptions)}
+          {link(prefix, "services/", "See the full service list", ' class="text-link"')}
+        </div>
+        <img class="service-feature-photo" src="{prefix}assets/pendant-light.webp"
+             alt="An illuminated bulb hanging above an open hand"
+             width="634" height="507" loading="lazy" decoding="async">
+      </div>
+    </section>
     {section("What happens when you call", '<p class="section-summary">Tell Edgar your town or ZIP code and what you need done. He can discuss the scope and availability, and explain what he needs to prepare a free estimate. If you’re calling about a fault, describe when it started and what’s affected.</p>', "tinted", "approach")}
     {section("Service area", '<p class="section-summary">Based in Manchester, NH. Serving homes and businesses in New Hampshire and Massachusetts. Call with your town or ZIP code to check availability.</p>' + link(prefix, "service-areas/", "Check your service area", ' class="text-link"'))}
     {section("Booking questions", disclosure_list(FAQ[:3]) + link(prefix, "faq/", "View all booking questions", ' class="text-link"'), "tinted")}
@@ -215,12 +233,19 @@ def home():
 
 def services_hub(prefix):
     groups = []
+    photos = {
+        "repairs": f'<img class="service-group-photo" src="{prefix}assets/outlet-repair.webp" '
+                   'alt="A technician working on a wall outlet" width="485" height="419" loading="lazy" decoding="async">',
+        "commercial": f'<img class="service-group-photo retail-photo" src="{prefix}assets/retail-track-lighting.webp" '
+                      'alt="Ceiling track lights in a retail space" width="1024" height="1024" loading="lazy" decoding="async">',
+    }
     for key, (title, items) in SERVICE_GROUPS.items():
         entries = "".join(f"<li>{escape(item)}</li>" for item in items)
         groups.append(f"""
         <section class="service-group" id="{key}" aria-labelledby="{key}-title">
           <h2 id="{key}-title">{escape(title)}</h2>
           <ul role="list">{entries}</ul>
+          {photos.get(key, "")}
         </section>""")
     return (
         inner_hero(prefix, "Electrical services", "Residential and commercial electrical work in New Hampshire and Massachusetts.", actions=False)
@@ -304,7 +329,19 @@ def resources(prefix):
             <p>Share the existing and proposed layouts. Mark where you expect to use lighting, outlets, or equipment. Let Edgar know if walls or ceilings will be open and when other work is scheduled.</p>
           </div>
         </div>""")
-        + section("Common questions", disclosure_list(FAQ), "tinted")
+        + f"""
+        <section class="section tinted" aria-labelledby="utility-title">
+          <div class="wrap photo-split utility-section">
+            <div>
+              <h2 id="utility-title">Utility coordination</h2>
+              <p class="section-summary">If your project changes the building’s electrical service, ask Edgar whether the utility needs to be involved and who will coordinate with them before you schedule the work.</p>
+            </div>
+            <img class="utility-photo" src="{prefix}assets/overhead-utility-lines.webp"
+                 alt="A utility worker in a bucket lift among overhead lines"
+                 width="490" height="738" loading="lazy" decoding="async">
+          </div>
+        </section>"""
+        + section("Common questions", disclosure_list(FAQ))
         + contact_band(prefix)
     )
 
