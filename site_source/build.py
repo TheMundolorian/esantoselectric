@@ -3,13 +3,12 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
-from content import COMPANY, DOMAIN, EMAIL, FAQ, LOCATION, PHONE, PHONE_LINK, PRIORITY_SERVICES, REDIRECTS, REGIONS, SERVICE_GROUPS
+from content import COMPANY, DOMAIN, EMAIL, FAQ, LOCATION, PHONE, PHONE_LINK, PRIORITY_SERVICES, REDIRECTS, REGIONS, SERVICE_AREA_DESCRIPTION, SERVICE_GROUPS
 
 ROOT = Path(__file__).resolve().parent.parent
 ICONS = Path(__file__).with_name("icons.svg").read_text(encoding="utf-8")
 NAV = (
-    ("services/", "Services"), ("service-areas/", "Service areas"),
-    ("about/", "About"), ("contact/", "Contact"),
+    ("services/", "Services"), ("about/", "About"), ("contact/", "Contact"),
 )
 BUSINESS = {
     "@type": "Electrician", "@id": DOMAIN + "#business", "name": COMPANY, "url": DOMAIN,
@@ -226,7 +225,7 @@ def home():
       </div>
     </section>
     {section("What happens when you call", '<p class="section-summary">Tell Edgar your town or ZIP code and what you need done. He can discuss the scope and availability, and explain what he needs to prepare a free estimate. If you’re calling about a fault, describe when it started and what’s affected.</p>', "tinted", "approach")}
-    {section("Service area", '<p class="section-summary">Based in Manchester, NH. Serving homes and businesses in New Hampshire and Massachusetts. Call with your town or ZIP code to check availability.</p>' + link(prefix, "service-areas/", "Check your service area", ' class="text-link"'))}
+    {section("Service area", f'<p class="section-summary">{escape(SERVICE_AREA_DESCRIPTION)}</p>')}
     {section("Booking questions", disclosure_list(FAQ[:3]) + link(prefix, "faq/", "View all booking questions", ' class="text-link"'), "tinted")}
     {contact_band(prefix)}"""
 
@@ -271,8 +270,8 @@ def service_detail(prefix, item, parents):
 
 def area_overview(prefix):
     return (
-        inner_hero(prefix, "Service areas", "Based in Manchester, New Hampshire. Serving homes and businesses in New Hampshire and Massachusetts.")
-        + section("Check availability at your location", '<p class="section-summary">Tell Edgar your town or ZIP code and the work you need. He can confirm availability at your address before you book.</p>' + link(prefix, "services/", "See the services we offer", ' class="text-link"'))
+        inner_hero(prefix, "Service areas", SERVICE_AREA_DESCRIPTION)
+        + section("Electrical services", link(prefix, "services/", "See the services we offer", ' class="text-link"'))
         + contact_band(prefix)
     )
 

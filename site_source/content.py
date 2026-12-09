@@ -5,6 +5,7 @@ PHONE_LINK = "tel:+16038511880"
 EMAIL = "esantoselectric@gmail.com"
 LOCATION = "Manchester, NH"
 REGIONS = ("New Hampshire", "Massachusetts")
+SERVICE_AREA_DESCRIPTION = "We’re based in Manchester, NH, and serve homes and businesses throughout New Hampshire and Massachusetts."
 
 SERVICE_GROUPS = {
     "repairs": (
@@ -105,6 +106,6 @@ FAQ = [
     ("Are estimates free?", "Yes. Call or email Edgar with a description of the work to request a free estimate."),
     ("What should I share when I call?", "Have your town or ZIP code, the type of property, and a short description of the job ready. If you’re reporting a problem, say when it started and what’s affected."),
     ("What should I confirm before booking?", "Ask Edgar about availability, whether a diagnostic visit has a fee, and who will handle permits if the job needs them."),
-    ("Where do you work?", "E. Santos Electric Services is based in Manchester and serves New Hampshire and Massachusetts. Share your town or ZIP code to confirm availability."),
+    ("Where do you work?", SERVICE_AREA_DESCRIPTION),
     ("Do you work on homes and commercial buildings?", "Yes. Edgar handles residential and commercial work, including new construction wiring, remodels, and service upgrades."),
 ]
